@@ -473,6 +473,18 @@ nginx:
     # Requests matching these patterns will be cached
     # Empty list means no caching (pass-through only)
     allowList: []
+    # Hostnames allowed as @handle_redirect Location targets (FIND-005).
+    # Default-deny: only http(s) URLs whose host matches an entry are followed.
+    # An empty list with a non-empty allowList rejects every redirect (502).
+    # Setting this key replaces the full default list (Helm does not merge arrays).
+    # Defaults cover known production redirect targets:
+    # - Red Hat Nexus Cloud primary + DR S3 buckets
+    #   (https://help.sonatype.com/en/predictable-s3-bucket-urls.html)
+    # - Go module proxy ZIP CDN used by ring-0 (proxy.golang.org -> GCS)
+    redirectAllowHosts:
+      - sonatype-repo-use1-p-red-hat-primary.s3.amazonaws.com
+      - sonatype-repo-usw2-p-red-hat-dr.s3.amazonaws.com
+      - storage.googleapis.com
     # Cache size in megabytes
     size: 1024
     # How long cached responses are considered fresh (nginx time format: 1d, 12h, 30m)
